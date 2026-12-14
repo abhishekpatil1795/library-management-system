@@ -22,6 +22,18 @@ The CLI uses `library.db` by default for persistence. Use `--database :memory:` 
 python -m library_management --database :memory: add --title "Dune" --author "Frank Herbert"
 ```
 
+Each command opens a new connection. A later `list` command with
+`:memory:` starts with an empty database. To keep the same books across
+commands without changing `library.db`, use a separate file from the same
+working directory.
+
+```powershell
+python -m library_management --database demo.db add --title "Dune" --author "Frank Herbert"
+python -m library_management --database demo.db list
+```
+
+Use the ID shown by `list` for updates and deletions in that database.
+
 ## Test
 
 ```powershell
